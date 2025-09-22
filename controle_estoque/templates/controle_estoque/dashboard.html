@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+{% load static %} <!-- Carrega a tag static para usar arquivos estáticos -->
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Estoque - Oficina Mecânica Precision</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}"> <!-- Link para o arquivo CSS -->
+
+</head>
+<body>
+
+    <h1>Painel de Controle de Estoque</h1>
+
+    <p><a href="{% url 'cadastrar_item' %}" class="btn">Cadastrar Novo Item</a></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome da Peça</th>
+                <th>Código de Referência</th>
+                <th>Localização</th>
+                <th>Quantidade Atual</th>
+                <th>Estoque Mínimo</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in itens %}
+            <tr {% if item.quantidade_atual <= item.estoque_minimo %} class="abaixo_minimo" {% endif %}>
+                <td>{{ item.nome }}</td>
+                <td>{{ item.codigo_referencia }}</td>
+                <td>{{ item.localizacao }}</td>
+                <td>{{ item.quantidade_atual }}</td>
+                <td>{{ item.estoque_minimo }}</td>
+                <td><a href="{% url 'movimentar_estoque' item.id %}" class="btn">Movimentar</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Nenhum item cadastrado ainda.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

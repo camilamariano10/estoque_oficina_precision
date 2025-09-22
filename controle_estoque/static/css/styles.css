@@ -1,0 +1,67 @@
+/* controle_estoque/static/css/style.css */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F2F2F2;
+    margin: 0;
+    padding: 20px;
+    color: #0D0D0D;
+}
+
+h1 {
+    color: #59514D;
+    border-bottom: 2px solid #8C8480;
+    padding-bottom: 10px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #d9cbba38;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #8C8480;
+}
+
+th {
+    background-color: #59514D;
+    font-weight: bold;
+    color: #fff;
+}
+
+tr:hover {
+    background-color: #f9f9f9;
+}
+
+.abaixo_minimo {
+    background-color: #99635260; /* Vermelho claro */
+    color: #c00;
+    font-style: italic;
+}
+
+a.btn {
+    display: inline-block;
+    padding: 8px 15px;
+    margin-top: 10px;
+    text-decoration: none;
+    color: #fff;
+    background-color: #8C8480;
+    border-radius: 5px;
+}
+
+a.btn:hover {
+    background-color: #D9CBBA;
+}
