@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Venda</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+    <h1>Registrar Nova Venda</h1>
+
+    {% if messages %}
+        {% for m in messages %}
+            <p class="{% if m.tags == 'error' %}msg-erro{% else %}msg-sucesso{% endif %}">
+                {{ m }}
+            </p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Salvar venda</button>
+    </form>
+
+    <a href="{% url 'dashboard' %}" class="btn">Voltar para o painel</a>
+
+</body>
+</html>

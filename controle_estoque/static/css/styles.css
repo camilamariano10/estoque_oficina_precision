@@ -65,3 +65,13 @@ a.btn {
 a.btn:hover {
     background-color: #D9CBBA;
 }
+
+.msg-erro {
+    color: red;
+    font-weight: bold;
+}
+
+.msg-sucesso {
+    color: green;
+    font-weight: bold;
+}
